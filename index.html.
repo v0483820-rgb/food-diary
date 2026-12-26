@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Diary</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 22px;
+  background: #f5f8f3;
+  color: #304537;
+  font-family: Arial, sans-serif;
+}
+header { text-align: center; padding: 20px; }
+h1 { color: #4b805e; }
+.card {
+  background: white;
+  padding: 20px;
+  margin: 16px 0;
+  border-radius: 20px;
+  box-shadow: 0 3px 14px #dce8dc;
+}
+h2 { font-size: 19px; }
+textarea {
+  width: 100%;
+  min-height: 75px;
+  border: 1px solid #d5e5d5;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 16px;
+  resize: vertical;
+}
+button {
+  background: #6b9b76;
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 15px;
+  margin-top: 10px;
+}
+#water { font-size: 24px; color: #5a956b; }
+footer { text-align: center; color: #8a9b8b; padding: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div style="font-size:40px">🌿  </div>
+  <h1>Food Diary</h1>
+  <p>Мой дневник питания</p>
+  <p id="date"></p>
+</header>
+
+<div class="card">
+  <h2>🍳   Завтрак</h2>
+  <textarea id="breakfast" placeholder="Что ты ел на завтрак?"></textarea>
+</div>
+
+<div class="card">
+  <h2>🥗   Обед</h2>
+  <textarea id="lunch" placeholder="Что ты ел на обед?"></textarea>
+</div>
+
+<div class="card">
+  <h2>🍎   Перекус</h2>
+  <textarea id="snack" placeholder="Что ты ел между приёмами пищи?"></textarea>
+</div>
+
+<div class="card">
+  <h2>🍝   Ужин</h2>
+  <textarea id="dinner" placeholder="Что ты ел на ужин?"></textarea>
+</div>
+
+<div class="card">
+  <h2>💧   Вода</h2>
+  <p>Отмечай, когда выпьешь стакан воды.</p>
+  <div id="water">🥛   0 стаканов</div>
+  <button onclick="addWater()">+ Добавить стакан</button>
+  <button onclick="removeWater()" style="background:#a5b9a7">Убрать один</button>
+</div>
+
+<div class="card">
+  <h2>💚   Мои заметки</h2>
+  <textarea id="notes" placeholder="Как прошёл мой день?"></textarea>
+  <button onclick="save()">Сохранить дневник</button>
+  <p id="status"></p>
+</div>
+
+<footer>Food Diary · Сделано с 💚  </footer>
+
+<script>
+document.getElementById("date").textContent =
+  new Date().toLocaleDateString("ru-RU");
+
+let water = Number(localStorage.getItem("water") || 0);
+
+function updateWater() {
+  document.getElementById("water").textContent =
+    "🥛   " + water + " стаканов";
+  localStorage.setItem("water", water);
+}
+
+function addWater() {
+  water++;
+  updateWater();
+}
+
+function removeWater() {
+  water = Math.max(0, water - 1);
+  updateWater();
+}
+
+function save() {
+  ["breakfast","lunch","snack","dinner","notes"].forEach(id => {
+    localStorage.setItem(id, document.getElementById(id).value);
+  });
+  document.getElementById("status").textContent =
+    "Сохранено! 💚  ";
+}
+
+["breakfast","lunch","snack","dinner","notes"].forEach(id => {
+  document.getElementById(id).value =
+    localStorage.getItem(id) || "";
+});
+
+updateWater();
+</script>
+
+</body>
+</html>
