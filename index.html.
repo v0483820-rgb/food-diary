@@ -3,97 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Food Diary</title>
+<meta name="theme-color" content="#f5f8f3">
+<title>Food Diary 🌿  </title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
-  padding: 22px;
-  background: #f5f8f3;
-  color: #304537;
+  padding: 20px;
+  background: #f3f7f1;
+  color: #304b38;
   font-family: Arial, sans-serif;
 }
-header { text-align: center; padding: 20px; }
-h1 { color: #4b805e; }
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.logo { font-size: 45px; }
+
+h1 {
+  color: #538461;
+  margin-bottom: 5px;
+  font-size: 32px;
+}
+
+header p { color: #829787; }
+
 .card {
   background: white;
   padding: 20px;
   margin: 16px 0;
-  border-radius: 20px;
-  box-shadow: 0 3px 14px #dce8dc;
+  border-radius: 22px;
+  box-shadow: 0 4px 16px #dce8dc;
 }
-h2 { font-size: 19px; }
+
+h2 {
+  font-size: 19px;
+  margin-top: 0;
+}
+
 textarea {
   width: 100%;
-  min-height: 75px;
-  border: 1px solid #d5e5d5;
-  border-radius: 12px;
-  padding: 12px;
+  min-height: 85px;
+  padding: 13px;
+  border: 1px solid #dce9dc;
+  border-radius: 13px;
   font-size: 16px;
+  font-family: Arial, sans-serif;
   resize: vertical;
 }
+
 button {
-  background: #6b9b76;
+  background: #6d9d78;
   color: white;
-  border: 0;
-  border-radius: 12px;
-  padding: 12px 18px;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 13px;
   font-size: 15px;
-  margin-top: 10px;
+  cursor: pointer;
 }
-#water { font-size: 24px; color: #5a956b; }
-footer { text-align: center; color: #8a9b8b; padding: 20px; }
+
+button:active { opacity: .8; }
+
+.water {
+  font-size: 25px;
+  color: #609b70;
+  margin: 15px 0;
+}
+
+.small {
+  color: #829787;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  color: #91a493;
+  padding: 25px 0;
+}
 </style>
 </head>
+
 <body>
 
 <header>
-  <div style="font-size:40px">🌿  </div>
+  <div class="logo">🌿  </div>
   <h1>Food Diary</h1>
-  <p>Мой дневник питания</p>
+  <p>Мой уютный дневник питания</p>
   <p id="date"></p>
 </header>
 
 <div class="card">
   <h2>🍳   Завтрак</h2>
-  <textarea id="breakfast" placeholder="Что ты ел на завтрак?"></textarea>
+  <textarea id="breakfast" placeholder="Что было на завтрак?"></textarea>
 </div>
 
 <div class="card">
   <h2>🥗   Обед</h2>
-  <textarea id="lunch" placeholder="Что ты ел на обед?"></textarea>
+  <textarea id="lunch" placeholder="Что было на обед?"></textarea>
 </div>
 
 <div class="card">
   <h2>🍎   Перекус</h2>
-  <textarea id="snack" placeholder="Что ты ел между приёмами пищи?"></textarea>
+  <textarea id="snack" placeholder="Что было на перекус?"></textarea>
 </div>
 
 <div class="card">
   <h2>🍝   Ужин</h2>
-  <textarea id="dinner" placeholder="Что ты ел на ужин?"></textarea>
+  <textarea id="dinner" placeholder="Что было на ужин?"></textarea>
 </div>
 
 <div class="card">
   <h2>💧   Вода</h2>
-  <p>Отмечай, когда выпьешь стакан воды.</p>
-  <div id="water">🥛   0 стаканов</div>
+  <p class="small">Отмечай выпитую воду в течение дня.</p>
+  <div class="water" id="water">🥛   0 стаканов</div>
   <button onclick="addWater()">+ Добавить стакан</button>
-  <button onclick="removeWater()" style="background:#a5b9a7">Убрать один</button>
+  <button onclick="removeWater()" style="background:#a5bba9">− Убрать</button>
 </div>
 
 <div class="card">
   <h2>💚   Мои заметки</h2>
   <textarea id="notes" placeholder="Как прошёл мой день?"></textarea>
-  <button onclick="save()">Сохранить дневник</button>
-  <p id="status"></p>
+  <br><br>
+  <button onclick="save()">Сохранить записи</button>
+  <p id="status" class="small"></p>
 </div>
 
 <footer>Food Diary · Сделано с 💚  </footer>
 
 <script>
 document.getElementById("date").textContent =
-  new Date().toLocaleDateString("ru-RU");
+  new Date().toLocaleDateString("ru-RU", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
 
 let water = Number(localStorage.getItem("water") || 0);
 
@@ -114,20 +161,28 @@ function removeWater() {
 }
 
 function save() {
-  ["breakfast","lunch","snack","dinner","notes"].forEach(id => {
-    localStorage.setItem(id, document.getElementById(id).value);
-  });
+  ["breakfast", "lunch", "snack", "dinner", "notes"]
+    .forEach(id => {
+      localStorage.setItem(
+        id,
+        document.getElementById(id).value
+      );
+    });
+
   document.getElementById("status").textContent =
-    "Сохранено! 💚  ";
+    "Записи сохранены! 💚  ";
 }
 
-["breakfast","lunch","snack","dinner","notes"].forEach(id => {
-  document.getElementById(id).value =
-    localStorage.getItem(id) || "";
-});
+["breakfast", "lunch", "snack", "dinner", "notes"]
+  .forEach(id => {
+    document.getElementById(id).value =
+      localStorage.getItem(id) || "";
+  });
 
 updateWater();
 </script>
 
 </body>
 </html>
+19:35
+
